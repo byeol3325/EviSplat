@@ -1,6 +1,15 @@
-# EviSplat
+# EviSplat: Preserving Multi-View Evidence in 3D Gaussian Splatting for Open-Vocabulary Segmentation
 
-Official implementation of **EviSplat: Preserving Multi-View Evidence in 3D Gaussian Splatting for Open-Vocabulary Segmentation**.
+[![arXiv](https://img.shields.io/badge/arXiv-2609.34853-b31b1b.svg)](https://arxiv.org/abs/2609.34853)
+[![Project Page](https://img.shields.io/badge/Project-Page-1a73e8.svg)](https://byeol3325.github.io/projects/EviSplat/)
+
+[**Paper**](https://arxiv.org/pdf/2609.34853) | [**arXiv**](https://arxiv.org/abs/2609.34853) | [**Project Page**](https://byeol3325.github.io/projects/EviSplat/)
+
+Sungho Moon, Kota Shimomura, Junwoo Park, Wonhyeok Choi, Seunghun Lee, Takayoshi Yamashita, Sunghoon Im
+
+Official implementation of **EviSplat**.
+
+![EviSplat overview](assets/main_pipeline.png)
 
 EviSplat keeps, for every Gaussian, the evidence of the individual observations that support it instead of collapsing
 them into a single feature before the query is known. At query time it scores each cluster from the most relevant part of
