@@ -5,9 +5,9 @@
 
 [**Paper**](https://arxiv.org/pdf/2609.34853) | [**arXiv**](https://arxiv.org/abs/2609.34853) | [**Project Page**](https://byeol3325.github.io/projects/EviSplat/)
 
-[Sungho Moon](https://byeol3325.github.io/)<sup>1*</sup>, [Kota Shimomura](https://kotashimomura.github.io/)<sup>2*</sup>, Junwoo Park<sup>1</sup>, [Wonhyeok Choi](https://wonhyeok-choi.github.io/)<sup>1</sup>, [Seunghun Lee](https://seung-hun-lee.github.io/)<sup>3</sup>, Takayoshi Yamashita<sup>2</sup>, [Sunghoon Im](https://sunghoonim.github.io/)<sup>4</sup>
+[Sungho Moon](https://byeol3325.github.io/)<sup>1*</sup>, [Kota Shimomura](https://kotashimomura.github.io/)<sup>2,3*</sup>, Junwoo Park<sup>1</sup>, [Wonhyeok Choi](https://wonhyeok-choi.github.io/)<sup>1</sup>, [Seunghun Lee](https://seung-hun-lee.github.io/)<sup>4</sup>, [Takayoshi Yamashita](https://www.elith.ai/en/makers/takayoshi-yamashita)<sup>2,3</sup>, [Sunghoon Im](https://sunghoonim.github.io/)<sup>5</sup>
 
-<sup>1</sup>DGIST, <sup>2</sup>Chubu University, Japan, <sup>3</sup>Huawei, Singapore, <sup>4</sup>KAIST &nbsp;&nbsp; <sup>*</sup>Equal contribution
+<sup>1</sup>DGIST, <sup>2</sup>Chubu University, Japan, <sup>3</sup>[ELITH](https://www.elith.ai/), <sup>4</sup>Huawei, Singapore, <sup>5</sup>KAIST &nbsp;&nbsp; <sup>*</sup>Equal contribution
 
 Official implementation of **EviSplat**.
 
