@@ -41,8 +41,8 @@ Open-vocabulary 3D segmentation on LERF-OVS (mIoU per scene, mean mIoU and mAcc@
 | LaGa (reproduced) | 63.4 | 67.1 | 60.8 | 62.9 | 63.6 | 81.9 |
 | **EviSplat** | **74.8** | **73.5** | **62.9** | **71.5** | **70.7** | **86.5** |
 
-EviSplat results are averaged over three seeds and can vary slightly between runs; see [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
-Results on 3D-OVS and ScanNet are reported in the paper.
+Numbers are those reported in the [paper](https://arxiv.org/abs/2609.34853), averaged over three seeds for EviSplat. New runs can
+vary slightly; see [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Results on 3D-OVS and ScanNet are reported in the paper.
 
 ## Installation
 

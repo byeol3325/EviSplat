@@ -1,14 +1,13 @@
 # Reproducibility
 
-Running the full pipeline from the raw images gives results close to those in the paper. On LERF-OVS (mIoU / mAcc@0.25,
-averaged over three evidence-field seeds):
+Results reported in the paper on LERF-OVS (mIoU / mAcc@0.25, averaged over three evidence-field seeds):
 
 | | Figurines | Teatime | Ramen | Waldo Kitchen | Mean |
 |---|:---:|:---:|:---:|:---:|:---:|
-| Paper | 74.8 / 91.1 | 73.5 / 88.1 | 62.9 / 76.1 | 71.5 / 90.9 | 70.7 / 86.5 |
-| Full run with this code | 74.4 / 91.1 | 74.0 / 88.1 | 61.9 / 74.6 | 70.6 / 90.9 | 70.2 / 86.2 |
+| EviSplat | 74.8 / 91.1 | 73.5 / 88.1 | 62.9 / 76.1 | 71.5 / 90.9 | 70.7 / 86.5 |
 
-Given the same intermediate files, query-time scoring and evaluation are deterministic. The remaining differences come from:
+Training from the raw images is not fully deterministic, so a new run can differ from these numbers by about one mIoU
+point per scene. The differences come from:
 
 - **Rasterizer backward pass.** Atomic additions on the GPU make 3DGS training, affinity training and the association
   cache non-deterministic, as in the original 3DGS and LaGa code.
