@@ -22,8 +22,6 @@
 #  POSSIBILITY OF SUCH DAMAGE.
 """Real spherical-harmonics evaluation and RGB / DC-coefficient conversion."""
 
-import torch
-
 C0 = 0.28209479177387814
 C1 = 0.4886025119029199
 C2 = [

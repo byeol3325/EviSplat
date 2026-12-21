@@ -1,7 +1,7 @@
 # Third-party code
 
 This repository includes or adapts code from the projects below. Their original licenses apply to the corresponding
-files; copy each license file into the listed folder before redistribution.
+files. The Gaussian-Splatting License and the Segment Anything license are included in the listed folders.
 
 | Code in this repository | Origin | License |
 |---|---|---|
@@ -12,5 +12,6 @@ files; copy each license file into the listed folder before redistribution.
 | `evisplat/preprocess/extract_features.py` | LangSplat pre-processing | see https://github.com/minghanqin/LangSplat |
 | `third_party/segment-anything-langsplat` | Segment Anything (Meta), modified by LangSplat | Apache-2.0 |
 
-Local modifications: `third_party/simple-knn/simple_knn.cu` adds `#include <cfloat>` for recent CUDA toolkits;
+Local modifications: the documentation, tests and utilities of the bundled GLM headers are removed;
+`third_party/simple-knn/simple_knn.cu` adds `#include <cfloat>` for recent CUDA toolkits;
 `extract_features.py` uses a vectorized mask NMS with the same output.

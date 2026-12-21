@@ -1,18 +1,19 @@
-# EviSplat: Preserving Multi-View Evidence in 3D Gaussian Splatting for Open-Vocabulary Segmentation
+# EviSplat: Evidence-Preserving Language Fields for 3D Gaussian Splatting
 
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4b44ce.svg)](https://iclr.cc/)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.34853-b31b1b.svg)](https://arxiv.org/abs/2609.34853)
 [![Project Page](https://img.shields.io/badge/Project-Page-1a73e8.svg)](https://byeol3325.github.io/projects/EviSplat/)
 
 [**Paper**](https://arxiv.org/pdf/2609.34853) | [**arXiv**](https://arxiv.org/abs/2609.34853) | [**Project Page**](https://byeol3325.github.io/projects/EviSplat/)
 
-[Sungho Moon](https://byeol3325.github.io/)<sup>1*</sup>, [Kota Shimomura](https://kotashimomura.github.io/)<sup>2,3*</sup>, Junwoo Park<sup>1</sup>, [Wonhyeok Choi](https://wonhyeok-choi.github.io/)<sup>1</sup>, [Seunghun Lee](https://seung-hun-lee.github.io/)<sup>4</sup>, [Takayoshi Yamashita](https://www.elith.ai/en/makers/takayoshi-yamashita)<sup>2,3</sup>, [Sunghoon Im](https://rv.kaist.ac.kr/professor/index.html)<sup>5</sup>
+[Sungho Moon](https://byeol3325.github.io/)<sup>1*</sup>, [Kota Shimomura](https://kotashimomura.github.io/)<sup>2,3*</sup>, Junwoo Park<sup>1</sup>, [Wonhyeok Choi](https://wonhyeok-choi.github.io/)<sup>1</sup>, [Seunghun Lee](https://seung-hun-lee.github.io/)<sup>1</sup>, [Takayoshi Yamashita](https://www.elith.ai/en/makers/takayoshi-yamashita)<sup>2,3</sup>, [Sunghoon Im](https://rv.kaist.ac.kr/professor/index.html)<sup>4</sup>
 
 <sup>1</sup>[DGIST](https://www.dgist.ac.kr/kor/), Daegu, Republic of Korea &nbsp; <sup>2</sup>Chubu University, Japan &nbsp; <sup>3</sup>[ELITH](https://www.elith.ai/), Japan<br>
-<sup>4</sup>Huawei, Singapore &nbsp; <sup>5</sup>[KAIST](https://sunghoonim.github.io/), Daejeon, Republic of Korea
+<sup>4</sup>[KAIST](https://sunghoonim.github.io/), Daejeon, Republic of Korea
 
 <sup>*</sup>Equal contribution
 
-Official implementation of **EviSplat**.
+Official implementation of **EviSplat** (ICLR 2027).
 
 ![EviSplat overview](assets/main_pipeline.png)
 
@@ -147,10 +148,10 @@ and [OpenCLIP](https://github.com/mlfoundations/open_clip). See `THIRD_PARTY_NOT
 ## Citation
 
 ```bibtex
-@article{moon2026evisplat,
-  title   = {EviSplat: Preserving Multi-View Evidence in 3D Gaussian Splatting for Open-Vocabulary Segmentation},
-  author  = {Moon, Sungho and Shimomura, Kota and Park, Junwoo and Choi, Wonhyeok and Lee, Seunghun and Yamashita, Takayoshi and Im, Sunghoon},
-  journal = {arXiv preprint arXiv:2609.34853},
-  year    = {2026}
+@inproceedings{moon2027evisplat,
+  title     = {EviSplat: Evidence-Preserving Language Fields for 3D Gaussian Splatting},
+  author    = {Moon, Sungho and Shimomura, Kota and Park, Junwoo and Choi, Wonhyeok and Lee, Seunghun and Yamashita, Takayoshi and Im, Sunghoon},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
 ```

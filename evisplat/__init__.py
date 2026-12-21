@@ -1,1 +1,1 @@
-"""EviSplat: Preserving Multi-View Evidence in 3D Gaussian Splatting for Open-Vocabulary Segmentation."""
+"""EviSplat: Evidence-Preserving Language Fields for 3D Gaussian Splatting."""

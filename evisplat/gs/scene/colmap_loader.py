@@ -20,8 +20,6 @@ Camera = collections.namedtuple(
     "Camera", ["id", "model", "width", "height", "params"])
 BaseImage = collections.namedtuple(
     "Image", ["id", "qvec", "tvec", "camera_id", "name", "xys", "point3D_ids"])
-Point3D = collections.namedtuple(
-    "Point3D", ["id", "xyz", "rgb", "error", "image_ids", "point2D_idxs"])
 CAMERA_MODELS = {
     CameraModel(model_id=0, model_name="SIMPLE_PINHOLE", num_params=3),
     CameraModel(model_id=1, model_name="PINHOLE", num_params=4),
@@ -121,7 +119,7 @@ def read_points3D_binary(path_to_model_file):
             error = np.array(binary_point_line_properties[7])
             track_length = read_next_bytes(
                 fid, num_bytes=8, format_char_sequence="Q")[0]
-            track_elems = read_next_bytes(
+            read_next_bytes(  # skip the track elements
                 fid, num_bytes=8*track_length,
                 format_char_sequence="ii"*track_length)
             xyzs[p_id] = xyz

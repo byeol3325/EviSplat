@@ -6,7 +6,6 @@ The vendored modules keep their original top-level imports (``from scene import 
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
 GS = Path(__file__).resolve().parent / 'gs'
 
 
