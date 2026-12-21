@@ -1,10 +1,8 @@
+<div align="center">
+
 # EviSplat: Evidence-Preserving Language Fields for 3D Gaussian Splatting
 
-[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4b44ce.svg)](https://iclr.cc/)
-[![arXiv](https://img.shields.io/badge/arXiv-2609.34853-b31b1b.svg)](https://arxiv.org/abs/2609.34853)
-[![Project Page](https://img.shields.io/badge/Project-Page-1a73e8.svg)](https://byeol3325.github.io/projects/EviSplat/)
-
-[**Paper**](https://arxiv.org/pdf/2609.34853) | [**arXiv**](https://arxiv.org/abs/2609.34853) | [**Project Page**](https://byeol3325.github.io/projects/EviSplat/)
+**ICLR 2027**
 
 [Sungho Moon](https://byeol3325.github.io/)<sup>1*</sup>, [Kota Shimomura](https://kotashimomura.github.io/)<sup>2,3*</sup>, Junwoo Park<sup>1</sup>, [Wonhyeok Choi](https://wonhyeok-choi.github.io/)<sup>1</sup>, [Seunghun Lee](https://seung-hun-lee.github.io/)<sup>1</sup>, [Takayoshi Yamashita](https://www.elith.ai/en/makers/takayoshi-yamashita)<sup>2,3</sup>, [Sunghoon Im](https://rv.kaist.ac.kr/professor/index.html)<sup>4</sup>
 
@@ -13,81 +11,115 @@
 
 <sup>*</sup>Equal contribution
 
-Official implementation of **EviSplat** (ICLR 2027).
+[![Project Page](https://img.shields.io/badge/Project-Page-1a73e8.svg)](https://byeol3325.github.io/projects/EviSplat/)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.34853-b31b1b.svg)](https://arxiv.org/abs/2609.34853)
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4b44ce.svg)](https://iclr.cc/)
+
+</div>
 
 ![EviSplat overview](assets/main_pipeline.png)
 
-EviSplat keeps, for every Gaussian, the evidence of the individual observations that support it instead of collapsing
-them into a single feature before the query is known. At query time it scores each cluster from the most relevant part of
-its retained observations and adds a Gaussian-local correction from a learned evidence field, weighted by how reliably
-the Gaussian is observed.
+This is the official implementation of **EviSplat**, a method for open-vocabulary 3D segmentation with 3D Gaussian
+Splatting. Existing methods often merge multi-view observations into compact features before the query is known, which
+can discard cues that a later query needs. EviSplat instead preserves this evidence and aggregates it at query time:
 
-This repository contains the full pipeline on LERF-OVS: pre-processing, training of the evidence field, query-time
-inference and evaluation. The other benchmarks of the paper are not included in this release.
+- **Instance observation banks** keep the CLIP feature of every masked observation of each class-agnostic 3D instance.
+- **Gaussian evidence field** learns, for each Gaussian, a compact distribution over the visual appearances its observations support.
+- **Query-guided evidence aggregation** scores each instance by its most relevant observations and refines each Gaussian with reliable local evidence.
 
-## 1. Installation
+## News
 
-Tested with Python 3.11, PyTorch 2.8.0 (CUDA 12.8) on NVIDIA B200 GPUs.
+- **[Dec 2026]** EviSplat is accepted to **ICLR 2027**, and the code for LERF-OVS is released.
+- **[Sep 2026]** The paper is available on [arXiv](https://arxiv.org/abs/2609.34853).
+
+## Results
+
+Open-vocabulary 3D segmentation on LERF-OVS (mIoU per scene, mean mIoU and mAcc@0.25):
+
+| Method | Figurines | Teatime | Ramen | Waldo Kitchen | mIoU | mAcc@0.25 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| LaGa (reproduced) | 63.4 | 67.1 | 60.8 | 62.9 | 63.6 | 81.9 |
+| **EviSplat** | **74.8** | **73.5** | **62.9** | **71.5** | **70.7** | **86.5** |
+
+EviSplat results are averaged over three seeds and can vary slightly between runs; see [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+Results on 3D-OVS and ScanNet are reported in the paper.
+
+## Installation
+
+The code is tested with Python 3.11, PyTorch 2.8.0 and CUDA 12.8.
 
 ```bash
-conda create -n evisplat python=3.11 -y && conda activate evisplat
+git clone https://github.com/byeol3325/EviSplat.git
+cd EviSplat
+
+conda create -n evisplat python=3.11 -y
+conda activate evisplat
+
 pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
-# PyTorch3D (k-nearest neighbours in the read-out); see https://github.com/facebookresearch/pytorch3d for wheels
-pip install "git+https://github.com/facebookresearch/pytorch3d.git@v0.7.9" --no-build-isolation
-# CUDA extensions and the SAM variant used by LangSplat / LaGa
-pip install --no-build-isolation ./third_party/diff-gaussian-rasterization \
-    ./third_party/diff-gaussian-rasterization_contrastive_f ./third_party/simple-knn ./third_party/segment-anything-langsplat
+pip install --no-build-isolation "git+https://github.com/facebookresearch/pytorch3d.git@v0.7.9"
+pip install --no-build-isolation \
+    ./third_party/diff-gaussian-rasterization \
+    ./third_party/diff-gaussian-rasterization_contrastive_f \
+    ./third_party/simple-knn \
+    ./third_party/segment-anything-langsplat
 ```
 
-`third_party/diff-gaussian-rasterization` is the LaGa / SAGA variant of the 3DGS rasterizer with an additional mask
-channel; the vanilla rasterizer does not work with this code.
+> **Note:** Please install the rasterizer in `third_party/`. It provides an additional mask channel that the original
+> 3DGS rasterizer does not have.
 
-Download the SAM ViT-H checkpoint (`sam_vit_h_4b8939.pth`) from the
-[Segment Anything repository](https://github.com/facebookresearch/segment-anything) to `ckpts/`.
-The OpenCLIP ViT-B/16 (`laion2b_s34b_b88k`) weights are downloaded automatically on first use.
+Download the SAM ViT-H checkpoint
+([`sam_vit_h_4b8939.pth`](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth)) to `ckpts/`.
+The OpenCLIP ViT-B/16 weights are downloaded automatically.
 
-## 2. Data
+## Data Preparation
 
-Download the LERF-OVS scenes and annotations released with [LangSplat](https://github.com/minghanqin/LangSplat):
+Download the LERF-OVS dataset from [LangSplat](https://github.com/minghanqin/LangSplat) and organize it as follows:
 
 ```
 data/lerf_ovs/
-  <scene>/images, <scene>/sparse/0          # figurines, teatime, ramen, waldo_kitchen
-  label/<scene>/frame_*.json                # annotations (evaluation only)
+├── figurines/
+│   ├── images/
+│   └── sparse/0/
+├── teatime/
+├── ramen/
+├── waldo_kitchen/
+└── label/
+    └── <scene>/frame_*.json
 ```
 
-## 3. Running the pipeline
+## Usage
 
-Run everything on the four scenes and summarize (optionally spread the scenes over several GPUs):
+Run the full pipeline (pre-processing, training, inference and evaluation) on all four scenes:
 
 ```bash
 export SAM_CKPT=ckpts/sam_vit_h_4b8939.pth
-# bash scripts/run_lerf_ovs.sh <data_root> <output_root> [gpu_list]
-bash scripts/run_lerf_ovs.sh data/lerf_ovs outputs/lerf_ovs            # scenes one after another
+
+bash scripts/run_lerf_ovs.sh data/lerf_ovs outputs/lerf_ovs            # single GPU
 bash scripts/run_lerf_ovs.sh data/lerf_ovs outputs/lerf_ovs 0,1,2,3    # one GPU per scene
 ```
 
-or a single scene:
+Run a single scene:
 
 ```bash
-# bash scripts/run_scene.sh <scene> <scene_dir> <label_root> <output_root> [seeds...]
 bash scripts/run_scene.sh figurines data/lerf_ovs/figurines data/lerf_ovs/label outputs/lerf_ovs
 ```
 
-Both scripts skip stages that are already finished. By default the evidence field is trained with three seeds
-(260907, 260908, 260909; set `SEEDS` for `run_lerf_ovs.sh`). The summary
+Summarize the results:
 
 ```bash
 python -m evisplat.inference.aggregate --root outputs/lerf_ovs
 ```
 
-reports the mean over scenes for each seed, and the mean and standard deviation over seeds.
+Completed stages are skipped when a script is run again.
 
-### Stages
+<details>
+<summary><b>Running each stage separately</b></summary>
 
-All commands are run from the repository root. `<O>` is `<output_root>/<scene>`, `<D>` the scene folder; use absolute
-paths (relative feature / mask folders are resolved inside the scene folder).
+<br>
+
+Run all commands from the repository root with absolute paths. `<D>` is the scene folder and `<O>` is
+`<output_root>/<scene>`.
 
 | Stage | Command | Output |
 |---|---|---|
@@ -102,7 +134,14 @@ paths (relative feature / mask folders are resolved inside the scene folder).
 | Query-time scores | `python -m evisplat.inference.export_scores --model_dir <O>/laga --field <O>/field/seed260907.pth --cache <O>/association_cache.pt --bank <O>/observation_bank.pth --queries <O>/queries.json --out <O>/scores/seed260907.pth` | per-Gaussian relevance for every query |
 | Evaluation | `python -m evisplat.inference.evaluate --model_dir <O>/laga --scores <O>/scores/seed260907.pth --label_root <labels> --queries <O>/queries.json --out <O>/eval/seed260907.json` | per frame-query IoU |
 
-Main hyper-parameters (shared by all scenes):
+</details>
+
+<details>
+<summary><b>Hyper-parameters</b></summary>
+
+<br>
+
+The same values are used for all scenes.
 
 | | value |
 |---|---|
@@ -112,20 +151,12 @@ Main hyper-parameters (shared by all scenes):
 | soft instance assignment T | 0.07 |
 | read-out | cosine gate 0.23, Gaussian threshold 0.7, mask threshold 0.3 |
 
-### Expected results
+</details>
 
-LERF-OVS, mean over the 4 scenes, 3 evidence-field seeds (mIoU / mAcc@0.25):
+<details>
+<summary><b>Repository structure</b></summary>
 
-| | figurines | teatime | ramen | waldo_kitchen | mean |
-|---|---|---|---|---|---|
-| Paper | 74.8 / 91.1 | 73.5 / 88.1 | 62.9 / 76.1 | 71.5 / 90.9 | 70.7 ± 0.1 / 86.5 |
-| This repository, full run from raw images | 74.4 / 91.1 | 74.0 / 88.1 | 61.9 / 74.6 | 70.6 / 90.9 | 70.2 ± 0.2 / 86.2 |
-
-The 3DGS / affinity training and the association cache use non-deterministic CUDA kernels (atomic additions in the
-rasterizer backward pass), and `torch.multinomial` sampling in the evidence-field training is non-deterministic on GPU.
-Re-running the full pipeline therefore gives slightly different numbers; see `REPRODUCIBILITY.md`.
-
-## 4. Repository structure
+<br>
 
 ```
 evisplat/
@@ -138,14 +169,11 @@ third_party/    CUDA rasterizers, simple-knn, SAM variant of LangSplat
 scripts/        run_lerf_ovs.sh (all scenes + summary), run_scene.sh (one scene)
 ```
 
-## 5. Acknowledgements
-
-This code builds on [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting),
-[LaGa](https://github.com/SJTU-DeepVisionLab/LaGa), [SAGA](https://github.com/Jumpat/SegAnyGAussians),
-[LangSplat](https://github.com/minghanqin/LangSplat), [Segment Anything](https://github.com/facebookresearch/segment-anything)
-and [OpenCLIP](https://github.com/mlfoundations/open_clip). See `THIRD_PARTY_NOTICES.md` for their licenses.
+</details>
 
 ## Citation
+
+If you find our work useful, please consider citing:
 
 ```bibtex
 @inproceedings{moon2027evisplat,
@@ -155,3 +183,15 @@ and [OpenCLIP](https://github.com/mlfoundations/open_clip). See `THIRD_PARTY_NOT
   year      = {2027}
 }
 ```
+
+## Acknowledgements
+
+Our code builds on [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting),
+[LaGa](https://github.com/SJTU-DeepVisionLab/LaGa), [SAGA](https://github.com/Jumpat/SegAnyGAussians),
+[LangSplat](https://github.com/minghanqin/LangSplat), [Segment Anything](https://github.com/facebookresearch/segment-anything)
+and [OpenCLIP](https://github.com/mlfoundations/open_clip). We thank the authors for releasing their work.
+
+## License
+
+This repository contains third-party code under its original licenses, including the Gaussian-Splatting License, which
+permits non-commercial research and evaluation use only. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
