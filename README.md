@@ -4,7 +4,7 @@
 
 **ICLR 2027**
 
-[Sungho Moon](https://byeol3325.github.io/)<sup>1*</sup>, [Kota Shimomura](https://kotashimomura.github.io/)<sup>2,3*</sup>, Junwoo Park<sup>1</sup>, [Wonhyeok Choi](https://wonhyeok-choi.github.io/)<sup>1</sup>, [Seunghun Lee](https://seung-hun-lee.github.io/)<sup>1</sup>, Takayoshi Yamashita<sup>2</sup>, [Sunghoon Im](https://rv.kaist.ac.kr/professor/index.html)<sup>4</sup>
+[Sungho Moon](https://byeol3325.github.io/)<sup>1*</sup>, [Kota Shimomura](https://kotashimomura.github.io/)<sup>2,3*</sup>, [Junwoo Park](https://github.com/qkrwnsdn0427)<sup>1</sup>, [Wonhyeok Choi](https://wonhyeok-choi.github.io/)<sup>1</sup>, [Seunghun Lee](https://seung-hun-lee.github.io/)<sup>1</sup>, Takayoshi Yamashita<sup>2</sup>, [Sunghoon Im](https://rv.kaist.ac.kr/professor/index.html)<sup>4</sup>
 
 <sup>1</sup>[DGIST](https://www.dgist.ac.kr/kor/), Daegu, Republic of Korea &nbsp; <sup>2</sup>Chubu University, Japan &nbsp; <sup>3</sup>[ELITH](https://www.elith.ai/), Japan<br>
 <sup>4</sup>[KAIST](https://sunghoonim.github.io/), Daejeon, Republic of Korea
