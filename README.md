@@ -17,6 +17,14 @@
 
 </div>
 
+<p align="center">
+  <a href="https://byeol3325.github.io/projects/EviSplat/"><img src="assets/teaser.gif" width="720" alt="EviSplat masks for text queries on LERF-OVS"></a>
+</p>
+
+> 🎬 **More on the [project page](https://byeol3325.github.io/projects/EviSplat/):** the full teaser video, and an interactive explorer
+> that shows which observations of a 3D instance EviSplat uses for each text query.
+> The clip above shows EviSplat masks for selected text queries, rendered from the 3D Gaussians along each LERF-OVS capture trajectory.
+
 ![EviSplat overview](assets/main_pipeline.png)
 
 This is the official implementation of **EviSplat**, a method for open-vocabulary 3D segmentation with 3D Gaussian
